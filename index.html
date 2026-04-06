@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Mark Calculator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #00c6ff;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Mark Calculator</h1>
+
+        <input type="number" id="m1" placeholder="Enter Subject 1 Marks">
+        <input type="number" id="m2" placeholder="Enter Subject 2 Marks">
+        <input type="number" id="m3" placeholder="Enter Subject 3 Marks">
+
+        <button onclick="calculate()">Calculate</button>
+
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            let m1 = Number(document.getElementById("m1").value);
+            let m2 = Number(document.getElementById("m2").value);
+            let m3 = Number(document.getElementById("m3").value);
+
+            if (m1 === 0 || m2 === 0 || m3 === 0) {
+                document.getElementById("output").innerHTML = "Enter all marks properly 😑";
+                return;
+            }
+
+            let total = m1 + m2 + m3;
+            let average = total / 3;
+
+            document.getElementById("output").innerHTML = `
+                Total = ${total} <br>
+                Average = ${average.toFixed(2)}
+            `;
+        }
+    </script>
+
+</body>
+</html>
